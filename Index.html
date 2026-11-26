@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Growth Tracker</title>
+<style>
+body {
+  background:#080b16;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:25px;
+}
+h1 {color:#e8b84a}
+.card {
+  background:#171e30;
+  padding:22px;
+  margin:18px 0;
+  border-radius:15px;
+}
+input,button {
+  padding:13px;
+  margin:8px;
+  border-radius:8px;
+  border:0;
+}
+button {
+  background:#e8b84a;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>INSTAGRAM GROWTH</h1>
+<p>Your personal growth dashboard</p>
+
+<div class="card">
+<h2>Followers</h2>
+<h1 id="count">0</h1>
+<input id="followers" type="number"
+placeholder="Enter follower count">
+<br>
+<button onclick="update()">Update followers</button>
+</div>
+
+<div class="card">
+<h2>Daily Growth</h2>
+<h1 id="growth">0</h1>
+<p>New followers since last update</p>
+</div>
+
+<script>
+let previous = 0;
+
+function update() {
+ let current = Number(
+ document.getElementById("followers").value
+ );
+ if(current < 0 || !Number.isInteger(current)) return;
+ document.getElementById("count").innerText=current;
+ document.getElementById("growth").innerText=
+ current-previous;
+ previous=current;
+}
+</script>
+
+</body>
+</html>
